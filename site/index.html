@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SNI Brasil · Seus dólares em patrimônio</title>
+  <meta name="description" content="SNI Brasil — construtora e incorporadora no litoral de Santa Catarina. Transforme seus dólares em patrimônio no Brasil.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="img/logo-s.png">
+  <link rel="preload" href="fonts/sf-display-700.otf" as="font" type="font/otf" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // esconde o que vai animar; se o JS falhar, mostra tudo depois de 3 s
+    document.documentElement.classList.add('js');
+    // abrindo na abertura (sem endereço ou #abertura): barra e pontos já nascem escondidos, sem piscar
+    if (!location.hash || location.hash === '#abertura') document.documentElement.classList.add('is-clean');
+    window.__failsafe = setTimeout(() => document.documentElement.classList.remove('js'), 3000);
+  </script>
+</head>
+<body>
+
+  <!-- Ícones (desenho próprio no estilo de traço fino da Apple) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></symbol>
+      <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" fill="currentColor"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.6-4.4a8.4 8.4 0 1 1 15.4-4.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+      <symbol id="i-camera" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/></g><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l7.5 2.9v5.9c0 4.8-3.2 8.2-7.5 9.6-4.3-1.4-7.5-4.8-7.5-9.6V5.7z"/><path d="M8.6 12.1l2.4 2.4 4.5-4.8"/></g></symbol>
+      <!-- padrão SNI -->
+      <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.8-6.3-6.8-11.6a6.8 6.8 0 0 1 13.6 0C18.8 14.7 12 21 12 21z"/><circle cx="12" cy="9.4" r="2.5"/></g></symbol>
+      <symbol id="i-sparkles" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3.5l1.9 5.1 5.1 1.9-5.1 1.9L11 17.5l-1.9-5.1L4 10.5l5.1-1.9z"/><path d="M18.5 15v5M16 17.5h5"/></g></symbol>
+      <symbol id="i-percent" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M18.5 5.5l-13 13"/><circle cx="7" cy="7" r="2.6"/><circle cx="17" cy="17" r="2.6"/></g></symbol>
+      <symbol id="i-seal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.6l2.3 1.7 2.9-.1 1 2.7 2.4 1.6-.8 2.8.8 2.8-2.4 1.6-1 2.7-2.9-.1L12 21.4l-2.3-1.7-2.9.1-1-2.7-2.4-1.6.8-2.8-.8-2.8 2.4-1.6 1-2.7 2.9.1z"/><path d="M8.6 12.1l2.3 2.3 4.5-4.6"/></g></symbol>
+      <!-- mapa -->
+      <symbol id="i-cable" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5l18 3.5M12 6.3V9"/><rect x="7" y="9" width="10" height="10" rx="2.2"/><path d="M7 13.5h10"/></g></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></g></symbol>
+      <symbol id="i-anchor" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M12 7v13.5M8.5 10.5h7M4.5 13.5a7.5 7.5 0 0 0 15 0"/></g></symbol>
+      <symbol id="i-umbrella" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5a8.5 8.5 0 0 1 8.5 8.5h-17A8.5 8.5 0 0 1 12 3.5z"/><path d="M12 12v6.5a2 2 0 0 0 4 0"/></g></symbol>
+      <symbol id="i-bag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 8h13l-1 12.5h-11z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></g></symbol>
+      <symbol id="i-music" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17.5V5.5l10.5-2v12"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="17" cy="15.5" r="2.5"/></g></symbol>
+      <symbol id="i-palm" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11.5 20.5c0-4.5.8-8 2.3-11.2"/><path d="M13.8 9.3C12 6.4 8.2 6 5.8 8M13.8 9.3c1-2.9 4.3-3.8 6.6-2.3M13.8 9.3c-.9 2.4-3.6 3.6-6 3.3M13.8 9.3c2.3.4 4.4 2.4 4.6 4.7"/><path d="M4 20.5h16"/></g></symbol>
+      <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2.5 9.5c2-2 3.8-2 5.8 0s3.8 2 5.8 0 3.8-2 5.8 0M2.5 15.5c2-2 3.8-2 5.8 0s3.8 2 5.8 0 3.8-2 5.8 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="i-ball" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="12" r="8.8"/><path d="M12 7.6l4 2.9-1.5 4.7h-5L8 10.5z"/><path d="M12 3.2v4.4M16 10.5l4.2-1.4M14.5 15.2l2.6 3.6M9.5 15.2l-2.6 3.6M8 10.5L3.8 9.1"/></g></symbol>
+      <symbol id="i-plane" viewBox="0 0 24 24"><path d="M20.5 15.5v-1.8l-7.3-4.6V4.2a1.2 1.2 0 0 0-2.4 0v4.9l-7.3 4.6v1.8l7.3-2.3v4.9l-2 1.5v1.4l3.2-.9 3.2.9v-1.4l-2-1.5v-4.9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+      <symbol id="i-flag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V3.5"/><path d="M6 4h11.5l-2.5 4 2.5 4H6"/></g></symbol>
+      <symbol id="i-swap" viewBox="0 0 24 24"><path d="M8 4v15M4.5 15.5L8 19l3.5-3.5M16 20V5M12.5 8.5L16 5l3.5 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="f-br" viewBox="0 0 30 20"><rect width="30" height="20" fill="#009c3b"/><path d="M15 2.6L27.4 10 15 17.4 2.6 10z" fill="#ffdf00"/><circle cx="15" cy="10" r="4.6" fill="#002776"/></symbol>
+      <symbol id="f-us" viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><g fill="#b22234"><rect width="30" height="1.54"/><rect y="3.08" width="30" height="1.54"/><rect y="6.15" width="30" height="1.54"/><rect y="9.23" width="30" height="1.54"/><rect y="12.3" width="30" height="1.54"/><rect y="15.38" width="30" height="1.54"/><rect y="18.46" width="30" height="1.54"/></g><rect width="13" height="10.77" fill="#3c3b6e"/></symbol>
+      <symbol id="f-eu" viewBox="0 0 30 20"><rect width="30" height="20" fill="#003399"/><g fill="#ffcc00"><circle cx="15" cy="4" r=".9"/><circle cx="18" cy="4.8" r=".9"/><circle cx="20.2" cy="7" r=".9"/><circle cx="21" cy="10" r=".9"/><circle cx="20.2" cy="13" r=".9"/><circle cx="18" cy="15.2" r=".9"/><circle cx="15" cy="16" r=".9"/><circle cx="12" cy="15.2" r=".9"/><circle cx="9.8" cy="13" r=".9"/><circle cx="9" cy="10" r=".9"/><circle cx="9.8" cy="7" r=".9"/><circle cx="12" cy="4.8" r=".9"/></g></symbol>
+      <symbol id="i-tree" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="9" r="5.8"/><path d="M12 14.8v6"/></g></symbol>
+    </defs>
+  </svg>
+
+  <!-- Barra global (vidro) -->
+  <header class="nav glass">
+    <a class="nav__brand" href="#inicio" aria-label="SNI Brasil, início">
+      <img src="img/logo-s.png" alt="" width="18" height="18">
+      <span>SNI Brasil</span>
+    </a>
+    <nav class="nav__links" aria-label="Seções">
+      <a href="#sni">A SNI</a>
+      <a href="#valorizacao">Mercado</a>
+      <a href="#empreendimentos">Empreendimentos</a>
+      <a href="#mapa">Mapa</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <div class="segmented segmented--sm" role="radiogroup" aria-label="Moeda" data-currency-toggle>
+      <span class="segmented__pill" aria-hidden="true"></span>
+      <button role="radio" aria-checked="true" data-currency="BRL">R$</button>
+      <button role="radio" aria-checked="false" data-currency="USD">US$</button>
+    </div>
+  </header>
+
+  <nav class="dots" aria-label="Slides"></nav>
+
+  <main>
+    <!-- 00 · ABERTURA: fundo branco e a frase numa linha (entra com desfoque em 1 s). Cada "next" troca a palavra
+         (investimentos → patrimônio → moradia) e o seguinte mostra "Começar". Avançando, a tela mergulha dentro da tinta
+         preta da palavra (data-zoom-focus), que vira o fundo preto da capa. data-clean: sem barra do topo e pontos -->
+    <section class="slide slide--light intro" id="abertura" data-title="Abertura" data-exit="zoom" data-clean>
+      <div class="intro__stage" data-zoom>
+        <img class="intro__logo" src="img/logo-s.png" alt="SNI Brasil" width="605" height="591">
+        <p class="intro__title"><b>SNI Brasil</b> transformando <span class="intro__word" data-intro-word data-zoom-focus>investimentos</span> em um lugar de pertencimento</p>
+        <a class="intro__start" href="#inicio">Começar <svg aria-hidden="true"><use href="#i-right"/></svg></a>
+      </div>
+    </section>
+
+    <!-- 01 · CAPA -->
+    <section class="slide slide--dark hero" id="inicio" data-title="Início">
+      <canvas class="hero__gl" aria-hidden="true"></canvas>
+      <div class="hero__content">
+        <p class="eyebrow" data-reveal>SNI Brasil · Construtora &amp; Incorporadora</p>
+        <h1 class="display" data-split>
+          Transforme seus dólares em <span class="text-intelligence">patrimônio</span> no Brasil.
+        </h1>
+        <p class="lead" data-reveal>Empreendimentos no litoral de Santa Catarina para quem constrói a vida lá fora.</p>
+        <div class="hero__cta" data-reveal>
+          <a class="btn btn--primary" href="#filme">Começar</a>
+        </div>
+      </div>
+      <p class="hero__hint" aria-hidden="true" data-reveal>Role ou use as setas <kbd>→</kbd></p>
+    </section>
+
+    <!-- 02 · FILME -->
+    <section class="slide slide--dark" id="filme" data-title="Itapema">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal>Itapema, Santa Catarina</p>
+        <h2 class="headline" data-split>Veja de perto. <span class="muted">O lugar onde seu patrimônio cresce.</span></h2>
+      </div>
+      <div class="film" data-film data-reveal>
+        <div class="video" data-video="videos/itapema.mp4" data-poster="videos/itapema.jpg" data-label="Vídeo de Itapema com o Xandão"></div>
+      </div>
+    </section>
+
+    <!-- 03 · QUEM SOMOS -->
+    <section class="slide slide--light" id="sni" data-title="Quem somos">
+      <div class="wrap">
+        <p class="eyebrow eyebrow--dark" data-reveal>Quem somos</p>
+        <h2 class="headline" data-split>Construímos para <span class="text-intelligence">realizar sonhos.</span></h2>
+        <p class="lead lead--dark" data-reveal>A SNI Brasil é uma construtora e incorporadora de Itapema, SC. Da concepção à entrega das chaves, criamos empreendimentos com foco em qualidade, inovação e valorização.</p>
+        <div class="pillars" data-stagger>
+          <article class="pillar" data-reveal>
+            <h3>Missão</h3>
+            <p>Construir para realizar sonhos e gerar oportunidades de prosperidade, com qualidade superior, tecnologia construtiva avançada, respeito aos prazos e foco na valorização patrimonial.</p>
+          </article>
+          <article class="pillar" data-reveal>
+            <h3>Visão</h3>
+            <p>Ser referência na construção civil brasileira, reconhecida pela excelência técnica, pela inovação contínua e por transformar investimentos em resultados sólidos e duradouros.</p>
+          </article>
+          <article class="pillar" data-reveal>
+            <h3>Valores</h3>
+            <p>Responsabilidade, compromisso, ética, humanização e sustentabilidade em cada decisão.</p>
+          </article>
+          <article class="pillar pillar--accent" data-reveal>
+            <h3>Para quem investe de fora</h3>
+            <p>A SNI é o seu ponto de apoio no Brasil: apresenta os empreendimentos, orienta sobre as oportunidades e conecta você a toda a estrutura comercial. Mais segurança e praticidade para investir à distância.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · TRAJETÓRIA -->
+    <section class="slide slide--dark" id="trajetoria" data-title="Trajetória">
+      <div class="timeline__year" aria-hidden="true" data-year data-reveal>1997</div>
+      <div class="wrap">
+        <p class="eyebrow" data-reveal>Nossa história</p>
+        <h2 class="headline" data-split>21 anos preparando <span class="nobr">o terreno.</span> <span class="muted">9 anos de <span class="nobr">SNI Brasil.</span></span></h2>
+        <ol class="timeline" data-timeline data-reveal>
+          <li><span class="timeline__when">1997–1999</span><strong>Sotepa</strong><span>O começo, nas obras da BR-101.</span></li>
+          <li><span class="timeline__when">1999–2011</span><strong>Roderjan</strong><span>Gestão de condomínios: o sucesso está nos detalhes.</span></li>
+          <li><span class="timeline__when">2011</span><strong>Sara Bel</strong><span>O primeiro empreendimento.</span></li>
+          <li><span class="timeline__when">2014</span><strong>EJS Construtora</strong><span>Consolidação no mercado de Itapema.</span></li>
+          <li class="is-star"><span class="timeline__when">2017</span><strong>SNI Brasil</strong><span>O salto estratégico.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 05 · PORTFÓLIO -->
+    <section class="slide slide--dark" id="portfolio" data-title="Portfólio">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal>Portfólio SNI</p>
+        <h2 class="headline" data-split>Quando a estratégia <span class="muted">vira realidade.</span></h2>
+      </div>
+      <div class="rail" data-rail="portfolio" data-reveal>
+        <ul class="rail__track" role="list"></ul>
+        <div class="rail__nav wrap">
+          <button class="paddle" data-dir="-1" aria-label="Anterior"><svg><use href="#i-left"/></svg></button>
+          <button class="paddle" data-dir="1" aria-label="Próximo"><svg><use href="#i-right"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 · NÚMEROS -->
+    <section class="slide slide--light" id="numeros" data-title="Números">
+      <div class="wrap">
+        <p class="eyebrow eyebrow--dark" data-reveal>9 anos de SNI Brasil</p>
+        <h2 class="headline" data-split>Mais que planejar o futuro. <span class="muted">Resultados sólidos e mensuráveis.</span></h2>
+        <div class="bento">
+          <article class="tile tile--hero" data-reveal>
+            <p class="tile__label">VGV gerenciado</p>
+            <p class="tile__value"><span data-money-static="1000000000">R$ 1 bi</span><sup>+</sup></p>
+            <p class="tile__foot">Valor geral de vendas sob gestão da SNI Brasil.</p>
+          </article>
+          <article class="tile" data-reveal>
+            <p class="tile__label">Área construída e projetada</p>
+            <p class="tile__value"><span data-count="300000">300.000</span><small> m²</small></p>
+          </article>
+          <article class="tile" data-reveal>
+            <p class="tile__label">Clientes</p>
+            <p class="tile__value"><span data-count="600">600</span><sup>+</sup></p>
+            <p class="tile__foot">Satisfeitos e com patrimônio protegido.</p>
+          </article>
+          <article class="tile" data-reveal>
+            <p class="tile__label">Parceiros</p>
+            <p class="tile__value"><span data-count="500">500</span><sup>+</sup></p>
+            <p class="tile__foot">Corretores e imobiliárias conectados.</p>
+          </article>
+          <article class="tile tile--dark" data-reveal>
+            <p class="tile__label">Investidores em</p>
+            <p class="tile__value"><span data-count="8">8</span><small> países</small></p>
+            <p class="tile__foot">EUA · Irlanda · Inglaterra · Suíça · Portugal · Espanha · França · Argentina</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 · DEPOIMENTOS -->
+    <section class="slide slide--dark" id="depoimentos" data-title="Depoimentos">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal>Depoimentos</p>
+        <h2 class="headline" data-split>Quem investe, <span class="muted">recomenda.</span></h2>
+        <div class="phones">
+          <figure class="iphone" data-reveal><div class="iphone__screen"><div class="video video--portrait" data-video="videos/depoimento-1.mp4" data-label="Depoimento de Célito e Hélia"></div></div></figure>
+          <figure class="iphone" data-reveal><div class="iphone__screen"><div class="video video--portrait" data-video="videos/depoimento-2.mp4" data-label="Depoimento de cliente SNI"></div></div></figure>
+          <figure class="iphone" data-reveal><div class="iphone__screen"><div class="video video--portrait" data-video="videos/depoimento-3.mp4" data-label="Depoimento de Maciel"></div></div></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 · PADRÃO SNI -->
+    <section class="slide slide--dark" id="padrao" data-title="Padrão SNI">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal>O padrão SNI</p>
+        <h2 class="headline" data-split>Excelência não é detalhe. <span class="muted">É método.</span></h2>
+        <div class="features">
+          <article class="feature glass" data-reveal>
+            <svg class="feature__icon" data-draw><use href="#i-pin"/></svg>
+            <h3>Localizações estratégicas</h3>
+            <p>Cada empreendimento nos vetores de maior crescimento urbano, valorização e rentabilidade de Itapema.</p>
+          </article>
+          <article class="feature glass" data-reveal>
+            <svg class="feature__icon" data-draw><use href="#i-sparkles"/></svg>
+            <h3>Engenharia industrializada</h3>
+            <p>Formas metálicas e concretagem simultânea de paredes e lajes: obra mais ágil, precisa e com alto acabamento.</p>
+          </article>
+          <article class="feature glass" data-reveal>
+            <svg class="feature__icon" data-draw><use href="#i-percent"/></svg>
+            <h3>Flexibilidade nas negociações</h3>
+            <p>Condições planejadas para cada perfil, com transparência do primeiro contato às chaves.</p>
+          </article>
+          <article class="feature glass" data-reveal>
+            <svg class="feature__icon" data-draw><use href="#i-seal"/></svg>
+            <h3>Rigor ISO 9001</h3>
+            <p>Gestão da qualidade certificada em todas as etapas. Um padrão que gera confiança.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 · CÂMBIO -->
+    <section class="slide slide--light" id="cambio" data-title="Câmbio">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow eyebrow--dark" data-reveal>A vantagem de quem mora fora</p>
+          <h2 class="headline" data-split>Seu dólar <span class="text-intelligence">vale mais</span> aqui.</h2>
+          <p class="lead lead--dark" data-reveal>Com moeda forte, quem vive no exterior compra imóveis de alto padrão no Brasil pagando muito menos do que pagaria há alguns anos.</p>
+          <p class="rate" data-reveal><span>US$ 1</span><span class="rate__eq">=</span><span data-rate-big></span></p>
+          <p class="fineprint fineprint--dark" data-reveal>Cotação de <span data-rate-date></span>.</p>
+        </div>
+        <div class="converter" data-reveal>
+          <div class="converter__field">
+            <div class="converter__head"><span class="converter__label">Você investe</span><div class="segmented segmented--sm segmented--light" role="radiogroup" aria-label="Moeda que você investe" data-conv-cur="from"><span class="segmented__pill" aria-hidden="true"></span><button role="radio" aria-checked="false" data-cur="BRL"><svg class="flag" aria-hidden="true"><use href="#f-br"/></svg>R$</button><button role="radio" aria-checked="true" data-cur="USD"><svg class="flag" aria-hidden="true"><use href="#f-us"/></svg>US$</button><button role="radio" aria-checked="false" data-cur="EUR"><svg class="flag" aria-hidden="true"><use href="#f-eu"/></svg>€</button></div></div>
+            <label class="converter__input"><span data-conv-sym="from">US$</span><input inputmode="numeric" autocomplete="off" data-conv="from" aria-label="Valor que você investe"></label>
+          </div>
+          <input class="range" type="range" min="10000" max="1000000" step="5000" value="100000" data-conv="range" aria-label="Arraste para escolher o valor">
+          <button class="converter__swap" type="button" data-conv="swap" aria-label="Inverter moedas"><svg aria-hidden="true"><use href="#i-swap"/></svg></button>
+          <div class="converter__field">
+            <div class="converter__head"><span class="converter__label">Equivale a</span><div class="segmented segmented--sm segmented--light" role="radiogroup" aria-label="Moeda do resultado" data-conv-cur="to"><span class="segmented__pill" aria-hidden="true"></span><button role="radio" aria-checked="true" data-cur="BRL"><svg class="flag" aria-hidden="true"><use href="#f-br"/></svg>R$</button><button role="radio" aria-checked="false" data-cur="USD"><svg class="flag" aria-hidden="true"><use href="#f-us"/></svg>US$</button><button role="radio" aria-checked="false" data-cur="EUR"><svg class="flag" aria-hidden="true"><use href="#f-eu"/></svg>€</button></div></div>
+            <label class="converter__input converter__input--result"><span data-conv-sym="to">R$</span><input inputmode="numeric" autocomplete="off" data-conv="to" aria-label="Valor convertido"></label>
+          </div>
+          <p class="converter__hint">Arraste, digite em qualquer campo ou inverta as moedas.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 · VALORIZAÇÃO POR CIDADE -->
+    <section class="slide slide--dark" id="valorizacao" data-title="Valorização">
+      <div class="wrap split split--wide">
+        <div>
+          <p class="eyebrow" data-reveal>Valorização imobiliária · 2020 → 2025</p>
+          <h2 class="headline" data-split>Itapema no topo <span class="muted">da valorização.</span></h2>
+          <p class="bignum text-intelligence" data-reveal><span data-count="114" data-prefix="+" data-suffix="%">+114%</span></p>
+          <p class="lead" data-reveal>O preço médio do m² mais que dobrou em cinco anos, à frente de Balneário Camboriú, Itajaí e outras sete cidades.</p>
+        </div>
+        <ol class="bars" data-bars data-reveal>
+          <li class="is-top"><span class="bars__name">Itapema <small>SC</small></span><span class="bars__track"><span class="bars__fill" style="--v:114"></span></span><span class="bars__val">+114%</span></li>
+          <li class="is-sc"><span class="bars__name">Balneário Camboriú <small>SC</small></span><span class="bars__track"><span class="bars__fill" style="--v:105"></span></span><span class="bars__val">+105%</span></li>
+          <li class="is-sc"><span class="bars__name">Itajaí <small>SC</small></span><span class="bars__track"><span class="bars__fill" style="--v:98.6"></span></span><span class="bars__val">+98,6%</span></li>
+          <li class="is-sc"><span class="bars__name">São José <small>SC</small></span><span class="bars__track"><span class="bars__fill" style="--v:96.2"></span></span><span class="bars__val">+96,2%</span></li>
+          <li class="is-sc"><span class="bars__name">Blumenau <small>SC</small></span><span class="bars__track"><span class="bars__fill" style="--v:82.3"></span></span><span class="bars__val">+82,3%</span></li>
+          <li class="is-sc"><span class="bars__name">Joinville <small>SC</small></span><span class="bars__track"><span class="bars__fill" style="--v:66.2"></span></span><span class="bars__val">+66,2%</span></li>
+          <li><span class="bars__name">Vila Velha <small>ES</small></span><span class="bars__track"><span class="bars__fill" style="--v:56.2"></span></span><span class="bars__val">+56,2%</span></li>
+          <li><span class="bars__name">Caxias do Sul <small>RS</small></span><span class="bars__track"><span class="bars__fill" style="--v:45.6"></span></span><span class="bars__val">+45,6%</span></li>
+          <li><span class="bars__name">Londrina <small>PR</small></span><span class="bars__track"><span class="bars__fill" style="--v:36.3"></span></span><span class="bars__val">+36,3%</span></li>
+          <li><span class="bars__name">Canoas <small>RS</small></span><span class="bars__track"><span class="bars__fill" style="--v:26.2"></span></span><span class="bars__val">+26,2%</span></li>
+        </ol>
+      </div>
+      <p class="source wrap" data-reveal>Fonte: FipeZAP — preço médio do m², dez/2020 a dez/2025 (projeção).</p>
+    </section>
+
+    <!-- 11 · MIGRAÇÃO -->
+    <section class="slide slide--light" id="migracao" data-title="Migração">
+      <div class="wrap split split--wide">
+        <div>
+          <p class="eyebrow eyebrow--dark" data-reveal>Migração</p>
+          <h2 class="headline" data-split>O destino <span class="nobr">nº 1</span> <span class="muted">de quem se muda no Brasil.</span></h2>
+          <p class="bignum bignum--blue bignum--fit" data-reveal><span data-count="354350" data-prefix="+">+354.350</span></p>
+          <p class="lead lead--dark" data-reveal>novos moradores em Santa Catarina: o maior saldo migratório do país.</p>
+        </div>
+        <div class="migration" data-migration data-reveal>
+          <div class="migration__legend"><span class="in">Chegaram</span><span class="out">Saíram</span><span>Saldo</span></div>
+          <ul>
+            <li class="is-top" data-in="503580" data-out="149230"><span class="migration__name">Santa Catarina</span><span class="migration__bars"><span class="in"></span><span class="out"></span></span><span class="migration__saldo">+354.350</span></li>
+            <li data-in="371355" data-out="184528"><span class="migration__name">Goiás</span><span class="migration__bars"><span class="in"></span><span class="out"></span></span><span class="migration__saldo">+186.827</span></li>
+            <li data-in="426265" data-out="319766"><span class="migration__name">Minas Gerais</span><span class="migration__bars"><span class="in"></span><span class="out"></span></span><span class="migration__saldo">+106.499</span></li>
+            <li data-in="327943" data-out="242898"><span class="migration__name">Paraná</span><span class="migration__bars"><span class="in"></span><span class="out"></span></span><span class="migration__saldo">+85.045</span></li>
+            <li class="is-neg" data-in="736180" data-out="825758"><span class="migration__name">São Paulo</span><span class="migration__bars"><span class="in"></span><span class="out"></span></span><span class="migration__saldo">−89.578</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="source source--dark wrap" data-reveal>Fonte: IBGE, Censo 2022 — migração entre estados (via g1).</p>
+    </section>
+
+    <!-- 12 · SEGURANÇA -->
+    <section class="slide slide--dark" id="seguranca" data-title="Segurança">
+      <div class="wrap split">
+        <div>
+          <div class="shield" data-reveal aria-hidden="true"><svg><use href="#i-shield"/></svg></div>
+          <p class="eyebrow" data-reveal>Segurança</p>
+          <h2 class="headline" data-split>O estado mais seguro <span class="muted">do Brasil.</span></h2>
+          <p class="lead" data-reveal>Santa Catarina lidera o ranking do Anuário Cidades Mais Seguras do Brasil 2025.</p>
+        </div>
+        <figure class="safari" data-reveal>
+          <div class="safari__bar"><i></i><i></i><i></i><span class="safari__url">sc.gov.br</span></div>
+          <img src="img/noticias/seguranca-secom.png" alt="Notícia: Santa Catarina é o estado mais seguro do Brasil para se viver, aponta ranking do Anuário Cidades Mais Seguras do Brasil de 2025" loading="lazy">
+        </figure>
+      </div>
+      <p class="source wrap" data-reveal>Fonte: Agência de Notícias SECOM/SC, 19/11/2025.</p>
+    </section>
+
+    <!-- 13 · AIRBNB -->
+    <section class="slide slide--light" id="airbnb" data-title="Airbnb">
+      <div class="wrap">
+        <p class="eyebrow eyebrow--dark" data-reveal>Aluguel por temporada</p>
+        <h2 class="headline" data-split><span class="nobr">Nº 1</span> do Brasil <span class="muted">em rentabilidade no Airbnb.</span></h2>
+        <ol class="podium" data-podium data-reveal>
+          <li class="podium__2"><span class="podium__city">Vila Velha <small>ES</small></span><span class="podium__block"><b>2</b></span></li>
+          <li class="podium__1"><span class="podium__city">Itapema <small>SC</small></span><span class="podium__block"><b>1</b></span></li>
+          <li class="podium__3"><span class="podium__city">Balneário Camboriú <small>SC</small></span><span class="podium__block"><b>3</b></span></li>
+        </ol>
+      </div>
+      <p class="source source--dark wrap" data-reveal>Fonte: MySide — Melhores lugares para investir em Airbnb no Brasil em 2025 (abr/2025).</p>
+    </section>
+
+    <!-- 14 · EMPREENDIMENTOS (estilo legend.xyz): o celular do meio fica parado; cada seta/rolagem troca só o
+         empreendimento, os valores e o gráfico, e o fundo alterna preto/branco. Dados em config.js → projects + featured -->
+    <section class="slide slide--dark valor" id="empreendimentos" data-title="Empreendimentos">
+      <div class="valor__lines wrap" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="valor__grid wrap">
+        <div class="valor__intro">
+          <p class="eyebrow" data-reveal>Empreendimentos SNI · Itapema, SC</p>
+          <h2 class="headline" data-split>Valorização real. <span class="muted">Ano após ano.</span></h2>
+        </div>
+        <div class="valor__phone" data-reveal>
+          <div class="valor__screen">
+            <div class="valor__id">
+              <div class="valor__photo" data-valor-photo></div>
+              <div>
+                <p class="valor__label" data-valor-label></p>
+                <p class="valor__price" data-valor-price></p>
+                <p class="valor__delta" data-valor-delta></p>
+              </div>
+            </div>
+            <div class="chart-box">
+              <span class="chart__tag">Projeção</span>
+              <svg class="chart" role="img" aria-label="Gráfico de valorização">
+                <defs>
+                  <!-- cor: verde e, a partir da projeção, roxo (as posições dos stops seguem o gráfico, via JS) -->
+                  <linearGradient id="area-hue">
+                    <stop offset="1" stop-color="#30D158"/>
+                    <stop offset="1" stop-color="#bc82f3"/>
+                  </linearGradient>
+                  <!-- some para baixo -->
+                  <linearGradient id="area-fade" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0" stop-color="#fff"/>
+                    <stop offset="1" stop-color="#000"/>
+                  </linearGradient>
+                  <mask id="area-mask" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#area-fade)"/></mask>
+                </defs>
+                <g class="chart__grid"></g>
+                <path class="chart__area" fill="url(#area-hue)" fill-opacity=".3" mask="url(#area-mask)"/>
+                <path class="chart__line" fill="none"/>
+                <path class="chart__proj" fill="none"/>
+                <line class="chart__scrub" y1="0"/>
+              </svg>
+              <span class="chart__dot" aria-hidden="true"></span>
+            </div>
+            <div class="chart__years" aria-hidden="true"></div>
+            <div class="valor__minis">
+              <div class="valor__mini"><small data-valor-from-year></small><b data-valor-from></b></div>
+              <div class="valor__mini"><small>Valorização</small><b class="valor__pct" data-valor-pct></b></div>
+            </div>
+          </div>
+        </div>
+        <div class="valor__side" data-reveal>
+          <p class="valor__count"><span data-valor-i>01</span> / <span data-valor-n></span></p>
+          <p class="valor__name" data-valor-name></p>
+          <p class="valor__range" data-valor-range></p>
+          <div class="ticks" data-valor-steps></div>
+        </div>
+      </div>
+      <div class="valor__tip" data-chart-hint role="status">
+        <span class="chart__hint-dot" aria-hidden="true"></span>
+        <p>Toque e arraste no gráfico para ver o valor de cada ano.</p>
+        <button type="button" class="valor__tip-close" data-chart-hint-close aria-label="Fechar dica"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+      </div>
+      <p class="fineprint valor__note wrap" data-reveal>Valores por unidade, conforme tabela de vendas SNI Brasil. Em US$ pela cotação de <span data-rate></span>. Trecho tracejado = projeção.</p>
+    </section>
+
+    <!-- 14b · MARES DE ITAPEMA (destaque: valores reais + projeção; dados em config.js → featured) -->
+    <section class="slide slide--dark" id="mares" data-title="Mares de Itapema" data-enter="card">
+      <div class="spot__bg" data-bg-video aria-hidden="true">
+        <video src="videos/mares-1.mp4" muted playsinline preload="auto" class="is-on"></video>
+        <video src="videos/mares-5.mp4" muted playsinline preload="auto"></video>
+        <video src="videos/mares-2.mp4" muted playsinline preload="auto"></video>
+        <video src="videos/mares-3.mp4" muted playsinline preload="auto"></video>
+        <video src="videos/mares-4.mp4" muted playsinline preload="auto"></video>
+        <video src="videos/mares-6.mp4" muted playsinline preload="auto"></video>
+      </div>
+      <div class="wrap">
+        <div class="spot__head">
+          <p class="eyebrow" data-reveal>Destaque SNI · <strong class="spot__name">Mares de Itapema</strong> · Itapema, SC</p>
+          <h2 class="headline headline--sm headline--wide" data-split>Quase o dobro em três anos.</h2>
+        </div>
+        <div class="spot">
+          <figure class="spot__photo spot__photo--pop" data-reveal>
+            <div class="spot__back"><div class="spot__scene"><img src="img/emp/mares-de-itapema.webp" alt=""></div></div>
+            <div class="spot__scene"><img class="spot__cut" src="img/emp/pop/mares-de-itapema-recorte.webp" alt="Mares de Itapema"></div>
+            <figcaption class="glass"><span class="spot__badge">Destaque</span><strong>Mares de Itapema</strong></figcaption>
+          </figure>
+          <div class="spot__card glass" data-reveal>
+            <div class="spot__stats">
+              <div><span class="spot__num" data-count data-feature="real" data-prefix="+" data-suffix="%"></span><small data-feature-real-range></small></div>
+              <div><span class="spot__num text-intelligence" data-count data-feature="proj" data-prefix="+" data-suffix="%"></span><small data-feature-proj-range></small></div>
+            </div>
+            <div class="proj-chart">
+              <span class="proj-chart__tag">Projeção</span>
+              <ol class="proj-chart__bars" data-feature-bars></ol>
+            </div>
+            <p class="fineprint">Valores por unidade, conforme tabela de vendas SNI Brasil. Anos tracejados são projeções.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14c · THE WALL STREET (fundo em vídeo como o Mares + teaser) -->
+    <section class="slide slide--dark showcase wall" id="the-wall-street" data-title="The Wall Street">
+      <div class="spot__bg" data-bg-video aria-hidden="true">
+        <video src="videos/wall-1.mp4" muted playsinline preload="auto" class="is-on"></video>
+        <video src="videos/wall-2.mp4" muted playsinline preload="auto"></video>
+        <video src="videos/wall-3.mp4" muted playsinline preload="metadata"></video>
+        <video src="videos/wall-4.mp4" muted playsinline preload="metadata"></video>
+        <video src="videos/wall-5.mp4" muted playsinline preload="metadata"></video>
+        <video src="videos/wall-6.mp4" muted playsinline preload="metadata"></video>
+        <video src="videos/wall-7.mp4" muted playsinline preload="metadata"></video>
+      </div>
+      <div class="wall__namebox"><p class="showcase__name" aria-hidden="true" data-reveal>The Wall Street</p></div>
+      <div class="wrap wall__content">
+        <h2 class="headline headline--sm headline--wide" data-split>Assista ao teaser.</h2>
+        <div class="video video--card wall__player" data-video="videos/the-wall-teaser.mp4" data-poster="videos/the-wall-teaser.jpg" data-label="Teaser The Wall Street" data-reveal></div>
+        <p class="eyebrow wall__meta" data-reveal>Destaque SNI · <strong class="spot__name">The Wall Street</strong> · Entrega Dez/32</p>
+      </div>
+    </section>
+
+    <!-- 15 · ALARGAMENTO -->
+    <section class="slide slide--light" id="alargamento" data-title="Alargamento">
+      <div class="wrap split">
+        <figure class="photo-stat" data-reveal>
+          <img src="img/infra/balneario.jpg" alt="Orla de Balneário Camboriú após o alargamento da faixa de areia" loading="lazy">
+          <figcaption>
+            <span class="photo-stat__num"><span data-count="30" data-prefix="+" data-suffix="%">+30%</span></span>
+            <span>de valorização dos imóveis da orla de Balneário Camboriú após o alargamento.</span>
+          </figcaption>
+        </figure>
+        <div>
+          <p class="eyebrow eyebrow--dark" data-reveal>O próximo salto</p>
+          <h2 class="headline headline--sm" data-split>Balneário Camboriú alargou a praia. <span class="text-intelligence">Agora é a vez de Itapema.</span></h2>
+          <ol class="steps" data-steps data-reveal>
+            <li class="is-done"><span class="steps__mark"><svg><use href="#i-check"/></svg></span><div><strong>Balneário Camboriú alarga a faixa de areia</strong><span>Turismo e preço dos imóveis em alta um ano depois.</span></div></li>
+            <li class="is-done"><span class="steps__mark"><svg><use href="#i-check"/></svg></span><div><strong>Orla valoriza mais de 30%</strong><span>O efeito do alargamento no metro quadrado.</span></div></li>
+            <li class="is-now"><span class="steps__mark"></span><div><strong>Meia Praia, em Itapema</strong><span>Alargamento da faixa de areia avança no licenciamento.</span></div></li>
+          </ol>
+        </div>
+      </div>
+      <p class="source source--dark wrap" data-reveal>Fontes: imprensa catarinense (2024–2025).</p>
+    </section>
+
+    <!-- 16 · INFRAESTRUTURA -->
+    <section class="slide slide--dark" id="infraestrutura" data-title="Infraestrutura">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal>Infraestrutura</p>
+        <h2 class="headline" data-split>Itapema não para <span class="muted">de evoluir.</span></h2>
+      </div>
+      <div class="rail" data-rail="infra" data-reveal>
+        <ul class="rail__track" role="list">
+          <li class="card card--photo"><img src="img/infra/hardrock.jpg" alt="Píer com Hard Rock Cafe à noite" loading="lazy"><div class="card__text"><p class="card__kicker">Hard Rock Cafe</p><h3>Shopping sobre o mar vira ícone turístico.</h3></div></li>
+          <li class="card card--photo"><img src="img/infra/molhe.jpg" alt="Passarela do Molhe do Rio dos Oliveiras ao pôr do sol" loading="lazy"><div class="card__text"><p class="card__kicker">Molhe do Rio dos Oliveiras</p><h3>Urbanização da Praia Central concluída.</h3></div></li>
+          <li class="card card--photo"><img src="img/infra/marina.jpg" alt="Projeto da Marina Canto da Praia vista de cima" loading="lazy"><div class="card__text"><p class="card__kicker">Marina Canto da Praia</p><h3>Complexo náutico para 400 embarcações.</h3></div></li>
+          <li class="card card--photo"><img src="img/infra/garden.png" alt="Projeto do Garden Open Mall" loading="lazy"><div class="card__text"><p class="card__kicker">Garden Open Mall</p><h3>R$ 100 milhões e 100% de energia solar.</h3></div></li>
+        </ul>
+        <div class="rail__nav wrap">
+          <button class="paddle" data-dir="-1" aria-label="Anterior"><svg><use href="#i-left"/></svg></button>
+          <button class="paddle" data-dir="1" aria-label="Próximo"><svg><use href="#i-right"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 17 · MAPA -->
+    <section class="slide slide--light" id="mapa" data-title="Mapa">
+      <div class="wrap">
+        <p class="eyebrow eyebrow--dark" data-reveal>Itapema e Porto Belo</p>
+        <h2 class="headline" data-split>Tudo isso, <span class="muted">lado a lado.</span></h2>
+      </div>
+      <div class="map wrap" data-map data-reveal>
+        <div class="map__frame">
+          <div class="map__viewport">
+            <div class="map__canvas">
+              <img class="map__base" src="img/mapa.svg" alt="Mapa de Itapema, Porto Belo e Bombinhas" loading="lazy">
+            </div>
+          </div>
+          <div class="map__card glass" aria-live="polite" hidden>
+            <span class="map__card-icon"><svg><use href="#i-pin"/></svg></span>
+            <div><strong data-map-name></strong><span data-map-text></span></div>
+          </div>
+          <p class="map__attr">Mapa: © colaboradores do OpenStreetMap</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 18 · IMPRENSA: ao entrar, a mão levanta o celular; cada seta/rolagem troca a matéria na tela
+         e só depois da última o deck segue. Matérias: um <img> por matéria (data-source = veículo, alt = título) -->
+    <section class="slide slide--dark press" id="imprensa" data-title="Imprensa">
+      <div class="press__text">
+        <div class="press__head">
+          <p class="eyebrow" data-reveal>Na imprensa</p>
+          <h2 class="headline" data-split>Todo mundo está falando <span class="muted">de Itapema.</span></h2>
+        </div>
+        <div class="press__info" data-reveal>
+          <p class="press__count"><span data-press-i>01</span> / <span data-press-n></span></p>
+          <p class="press__source" data-press-source></p>
+          <p class="press__title" data-press-title></p>
+          <div class="ticks" data-press-ticks></div>
+        </div>
+      </div>
+      <div class="press__stage"><figure class="press__hand" data-reveal>
+        <video class="press__video" src="videos/mao-giro.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
+        <div class="press__lift">
+          <img class="press__photo" src="img/imprensa/mao.webp" alt="">
+          <div class="press__screen">
+            <img src="img/noticias/notisul.png" data-source="Notisul" alt="Mercado imobiliário no Litoral catarinense mantém valorização em 2025">
+            <img src="img/noticias/g1.png" data-source="g1" alt="SC tem 4 das 5 melhores cidades para investir em imóveis no país">
+            <img src="img/noticias/itapema-120.png" data-source="Lithoral News" alt="Itapema registra 120% de valorização imobiliária em cinco anos">
+            <img src="img/noticias/noticenter.png" data-source="Noticenter" alt="Itapema e Porto Belo somam R$ 3,5 bilhões em vendas de imóveis no 1º semestre de 2024">
+            <img src="img/noticias/itapema-acima-media.png" data-source="ND Mais" alt="Valorização imobiliária acima da média nacional em Itapema atrai empreendimentos de alto padrão">
+            <img src="img/noticias/nsc.png" data-source="NSC" alt="Donos de imóveis estão se tornando milionários em cidade de SC">
+            <span class="press__island" aria-hidden="true"></span>
+          </div>
+        </div>
+      </figure></div>
+    </section>
+
+    <!-- 19 · FAMOSOS -->
+    <section class="slide slide--light" id="famosos" data-title="Famosos">
+      <div class="wrap">
+        <p class="eyebrow eyebrow--dark" data-reveal>Quem já escolheu SC</p>
+        <h2 class="headline" data-split>Eles já investem <span class="muted">em Santa Catarina.</span></h2>
+        <ul class="people" data-people data-reveal>
+          <li><span class="avatar" style="--cx:120;--cy:131"></span><strong>Neymar Jr.</strong><span>Jogador de futebol</span></li>
+          <li><span class="avatar" style="--cx:292;--cy:131"></span><strong>Alexandre Pires</strong><span>Cantor</span></li>
+          <li><span class="avatar" style="--cx:490;--cy:131"></span><strong>Zezé Di Camargo</strong><span>Cantor</span></li>
+          <li><span class="avatar" style="--cx:665;--cy:131"></span><strong>Ratinho</strong><span>Apresentador</span></li>
+          <li><span class="avatar" style="--cx:116;--cy:316"></span><strong>Leonardo</strong><span>Cantor</span></li>
+          <li><span class="avatar" style="--cx:292;--cy:316"></span><strong>Felipe Titto</strong><span>Ator</span></li>
+          <li><span class="avatar" style="--cx:490;--cy:316"></span><strong>Fernando &amp; Sorocaba</strong><span>Dupla sertaneja</span></li>
+          <li><span class="avatar" style="--cx:665;--cy:316"></span><strong>Maria Cecília</strong><span>Cantora</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 20 · NEYMAR -->
+    <section class="slide slide--dark showcase" id="neymar" data-title="Neymar">
+      <p class="showcase__name" aria-hidden="true" data-reveal>Neymar Jr.</p>
+      <div class="wrap showcase__grid">
+        <div class="showcase__text">
+          <p class="eyebrow" data-reveal>Neymar Jr.</p>
+          <h2 class="headline headline--sm" data-split>Investe em megacomplexo esportivo e imobiliário <span class="muted">no litoral de SC.</span></h2>
+          <div class="video video--card" data-video="videos/neymar.mp4" data-label="Vídeo Neymar" data-reveal></div>
+        </div>
+        <img class="showcase__img" src="img/famosos/neymar.png" alt="Neymar Jr." loading="lazy" data-reveal>
+      </div>
+    </section>
+
+    <!-- 21 · NADAL -->
+    <section class="slide slide--dark showcase showcase--alt" id="nadal" data-title="Nadal">
+      <p class="showcase__name" aria-hidden="true" data-reveal>Rafael Nadal</p>
+      <div class="wrap showcase__grid">
+        <div class="showcase__text">
+          <p class="eyebrow" data-reveal>Rafael Nadal</p>
+          <h2 class="headline headline--sm" data-split>Escolheu Santa Catarina para seu centro de tênis <span class="muted">no Brasil.</span></h2>
+          <p class="lead showcase__lead" data-reveal>Quando nomes do esporte mundial escolhem Santa Catarina, o recado é claro: o litoral catarinense virou destino de quem pensa no longo prazo. Quem investe agora entra antes da próxima onda de valorização.</p>
+        </div>
+        <img class="showcase__img" src="img/famosos/nadal.png" alt="Rafael Nadal" loading="lazy" data-reveal style="--fade: 86%">
+      </div>
+    </section>
+
+    <!-- 22 · CONTATO -->
+    <section class="slide slide--light" id="contato" data-title="Contato" data-exit="scatter">
+      <div class="wrap contact">
+        <div class="contact__text">
+          <p class="eyebrow eyebrow--dark" data-reveal>Muito obrigado</p>
+          <h2 class="headline" data-split>Vamos construir seu <span class="text-intelligence">patrimônio</span> no Brasil?</h2>
+          <p class="lead lead--dark" data-reveal><span class="only-pointer">Aponte a câmera do celular para o QR code e garanta sua unidade antes da próxima fase de valorização.</span><span class="only-touch">Chame o Alexandre no WhatsApp e garanta sua unidade antes da próxima fase de valorização. Acompanhe os lançamentos no Instagram da SNI.</span></p>
+          <div class="contact__actions only-touch" data-reveal>
+            <a class="btn btn--primary" data-contact="whatsapp" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+            <a class="btn btn--link btn--link-dark" data-contact="instagramSNI" target="_blank" rel="noopener">Instagram da SNI <span aria-hidden="true">›</span></a>
+          </div>
+          <div class="contact__qrs" data-reveal>
+            <a class="qr" data-contact="whatsapp" target="_blank" rel="noopener">
+              <img src="img/qr-whatsapp.png" alt="QR code do WhatsApp do Alexandre Coelho" width="140" height="140">
+              <span><svg><use href="#i-chat"/></svg>WhatsApp Alexandre</span>
+            </a>
+            <a class="qr" data-contact="instagramSNI" target="_blank" rel="noopener">
+              <img src="img/qr-sni.png" alt="QR code do Instagram da SNI Brasil" width="140" height="140">
+              <span><svg><use href="#i-camera"/></svg>Instagram da SNI</span>
+            </a>
+          </div>
+        </div>
+        <figure class="contact__person" data-reveal>
+          <span class="contact__card" aria-hidden="true"></span>
+          <img src="img/alexandre.png" alt="Alexandre Coelho, o Xandão" loading="lazy">
+          <figcaption class="glass"><strong>Alexandre Coelho</strong><span>SNI Brasil</span></figcaption>
+        </figure>
+      </div>
+      <p class="source source--dark wrap" data-reveal>© 2026 SNI Brasil · Construtora &amp; Incorporadora · Itapema, SC</p>
+    </section>
+
+    <!-- 23 · CRÉDITOS -->
+    <section class="slide slide--dark credits" id="creditos" data-title="Créditos" data-enter="focus" data-clean>
+      <span class="credits__glow" aria-hidden="true"></span>
+      <div class="credits__mark" data-reveal>
+        <span class="credits__by">powered by</span>
+        <span class="credits__name">codde</span>
+      </div>
+      <a class="credits__cta" href="https://wa.link/xf8hg9" target="_blank" rel="noopener" data-reveal>Seja o nosso cliente <span aria-hidden="true">›</span></a>
+    </section>
+  </main>
+
+
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/SplitText.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/sections.js"></script>
+  <script src="js/hero-gl.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+Fotos em alta dos empreendimentos (JPG), com estes nomes exatos:
+
+  noemia-machado.jpg, por-do-sol.jpg, grand-vivare.jpg, colinas-de-itapema.jpg,
+  mares-de-itapema.jpg, guarapuvu.jpg, the-wall-street.jpg, vivaz.jpg, araucaria.jpg
+
+Formato ideal: retrato 3:4 (ex.: 1200 x 1600 px). Cada foto substitui sozinha o recorte provisorio.

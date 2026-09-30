@@ -1,0 +1,16 @@
+# originais pesados (a apresentação usa as versões convertidas em site/videos e site/img)
+assets/
+ia-video/
+videos-fonte/
+brag/
+brag-output*/
+site/img/emp/video/
+site/img/emp/*.png
+site/videos/The Wall Street/
+site/videos/the wall street/
+site/videos/depoimentos/
+# ferramentas locais
+.claude/
+.vercel/
+__pycache__/
+*.log

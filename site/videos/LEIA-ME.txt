@@ -1,0 +1,17 @@
+Vídeos da apresentação (já convertidos para a web: MP4 H.264 ~4,5 Mbps, começa a tocar antes de baixar tudo).
+
+Nomes esperados:
+  itapema.mp4        -> slide "Veja de perto"  (PRONTO; capa do vídeo: itapema.jpg)
+  depoimento-1.mp4   -> depoimento no 1º iPhone
+  depoimento-2.mp4   -> depoimento no 2º iPhone
+  depoimento-3.mp4   -> depoimento no 3º iPhone
+  neymar.mp4         -> slide Neymar
+  nadal.mp4          -> slide Rafael Nadal
+
+Vídeo novo: coloque o ORIGINAL em assets/videos/ (fora do site) e peça ao Claude para converter.
+O original de câmera é pesado demais para o site (itapema: 864 MB original -> 78 MB convertido).
+Comando usado (ffmpeg):
+  ffmpeg -i assets/videos/NOME.mp4 -c:v libx264 -preset slow -crf 24 -maxrate 5M -bufsize 10M -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart site/videos/NOME.mp4
+
+Enquanto o arquivo não existir aqui, o slide mostra "Inserir o vídeo aqui".
+Ao clicar num vídeo, ele cresce até o centro da tela e o fundo desfoca. Fecha com ×, Esc, clique fora, seta/passador, ou sozinho no fim.
