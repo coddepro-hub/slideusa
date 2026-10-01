@@ -5,6 +5,21 @@
   const { gsap, SplitText, CONFIG } = window;
   gsap.registerPlugin(SplitText);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mobile = matchMedia('(max-width: 900px)').matches;
+  // caixas (cartões com fundo ou cantos redondos): no Safari o desfoque (filter) cria um risco de cor duro na borda; elas entram só com opacidade/movimento
+  const boxy = (el) => { const c = getComputedStyle(el); return parseFloat(c.borderTopLeftRadius) > 0 || c.backgroundColor !== 'rgba(0, 0, 0, 0)' || c.backgroundImage !== 'none'; };
+  const blurry = (els) => els.filter((el) => !boxy(el));
+  // cubic-bezier(x1, y1, x2, y2) como função de ease do GSAP (Newton no eixo x)
+  const bezier = (x1, y1, x2, y2) => (t) => {
+    const f = (u, a, b) => 3 * a * u * (1 - u) ** 2 + 3 * b * u * u * (1 - u) + u ** 3;
+    let u = t;
+    for (let i = 0; i < 8; i++) {
+      const dx = 3 * x1 * (1 - u) ** 2 + 6 * (x2 - x1) * u * (1 - u) + 3 * (1 - x2) * u * u;
+      if (Math.abs(dx) < 1e-6) break;
+      u -= (f(u, x1, x2) - t) / dx;
+    }
+    return f(u, y1, y2);
+  };
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
@@ -118,6 +133,7 @@
   const nav = $('.nav');
   const slides = $$('.slide');
   const hooks = new Map();                                              // seção → entradas de sections.js
+  const preps = new Map();                                              // seção → preparo do conteúdo, antes de medir/ajustar à tela
   const topMost = (s, sel) => $$(sel, s).filter((el) => !el.parentElement.closest(sel));
   const dots = $('.dots');
   slides.forEach((s, i) => dots.insertAdjacentHTML('beforeend', `<button aria-label="${i + 1}. ${s.dataset.title}" title="${s.dataset.title}"></button>`));
@@ -125,9 +141,43 @@
   gsap.set(slides, { autoAlpha: 0 });
 
   let cur = -1, tl = null;
+  // Celular: um slide nunca rola. Se o conteúdo passar da altura, reduz tudo (zoom nos blocos do slide) até caber.
+  const mq = matchMedia('(max-width: 900px)');
+  // quanto os blocos no fluxo (sem os decorativos absolutos, que podem estar animando) passam da altura do slide
+  const flowKids = (s) => [...s.children].filter((c) => !['absolute', 'fixed'].includes(getComputedStyle(c).position));
+  const overflow = (s, kids) => Math.max(0, ...kids.map((c) => c.getBoundingClientRect().bottom)) - s.getBoundingClientRect().top + s.scrollTop
+    + parseFloat(getComputedStyle(s).paddingBottom) - s.clientHeight;
+  function fitSlide(s) {
+    if (s.hasAttribute('data-nofit')) return;
+    const kids = flowKids(s);
+    kids.forEach((c) => { c.style.zoom = ''; });
+    s.style.paddingBottom = '';
+    if (!mq.matches) return;
+    const over = () => s.scrollHeight - s.clientHeight;
+    if (over() > 0) s.style.paddingBottom = 'var(--fit-pb, 16px)';   // o padding de baixo também conta na rolagem
+    let z = 1;
+    for (let k = 0; k < 14 && over() > 0; k++) {
+      z = Math.max(0.45, z * (s.clientHeight / s.scrollHeight) * 0.97);
+      kids.forEach((c) => { c.style.zoom = z.toFixed(3); });
+      if (z <= 0.45) break;
+    }
+    // a redução em passos passa um pouco do ponto: devolve o maior zoom que ainda cabe
+    if (z < 1) {
+      let lo = z, hi = Math.min(1, z / 0.85);
+      for (let k = 0; k < 6; k++) {
+        const m = (lo + hi) / 2;
+        kids.forEach((c) => { c.style.zoom = m.toFixed(3); });
+        if (over() > 0) hi = m; else lo = m;
+      }
+      kids.forEach((c) => { c.style.zoom = lo.toFixed(3); });
+    }
+  }
+  addEventListener('resize', () => slides[cur] && fitSlide(slides[cur]));
   function show(i, dir = Math.sign(i - cur) || 1) {
     if (i < 0 || i >= slides.length || i === cur) return;
     tl?.progress(1);                                                    // passador rápido: conclui a troca anterior na hora
+    (preps.get(slides[i]) || []).forEach((fn) => fn(dir));
+    fitSlide(slides[i]);
     const from = slides[cur], to = slides[i], d = reduced ? 0 : 1;
     cur = i;
     nav.classList.toggle('is-light', to.classList.contains('slide--light'));
@@ -142,8 +192,10 @@
     const blocks = all.filter((b) => !seq.includes(b));
     const words = topMost(to, '[data-split]').flatMap((h) => units.get(h) || []);
     // data-enter="focus": surge no lugar, só com escala e desfoque (sem subir)
-    gsap.set(blocks, to.dataset.enter === 'focus' ? { opacity: 0, y: 0, scale: 0.92, filter: 'blur(24px)' } : { opacity: 0, y: 70 * dir, scale: 1 + 0.04 * dir, filter: 'blur(14px)' });
-    if (seq.length) gsap.set(seq, { opacity: 0, y: 24 * dir, filter: 'blur(6px)' });
+    gsap.set(blocks, to.dataset.enter === 'focus' ? { opacity: 0, y: 0, scale: 0.92 } : { opacity: 0, y: 70 * dir, scale: 1 + 0.04 * dir });
+    gsap.set(blurry(blocks), { filter: to.dataset.enter === 'focus' ? 'blur(24px)' : 'blur(14px)' });
+    if (seq.length) gsap.set(seq, { opacity: 0, y: 24 * dir });
+    gsap.set(blurry(seq), { filter: 'blur(6px)' });
     words.forEach((w) => gsap.set(w, w.classList.contains('word')
       ? { opacity: 0, yPercent: 45 * dir, filter: 'blur(14px)' }
       : { opacity: 0, top: `${0.45 * dir}em`, filter: 'blur(14px)' }));
@@ -179,6 +231,7 @@
     };
     // origem da escala = ponto de tinta; k = escala em que a tinta cobre a tela; dx/dy levam esse ponto ao centro da
     // tela durante o mergulho (no celular a palavra fica fora do centro e o zoom parecia ir para o canto)
+    // force3D: false = transformação 2D; no Safari a camada 3D vira uma imagem ampliada (texto pixelizado no mergulho)
     const zoomAim = (s) => {
       const z = $('[data-zoom]', s), f = $('[data-zoom-focus]', s);
       gsap.set(z, { scale: 1, x: 0, y: 0 });
@@ -194,7 +247,7 @@
     // vídeo de fundo ([data-bg-video]) já roda durante a entrada; os da seção que sai só pausam quando ela some
     if (!reduced) $$('[data-bg-video] video.is-on', to).forEach((v) => v.play().catch(() => {}));
     tl = gsap.timeline({ defaults: { ease: 'power3.out' }, delay: from ? 0 : 0.3 * d,
-      onComplete: () => from && $$('video', from).forEach((v) => v.pause()) });
+      onComplete: () => { from && $$('video', from).forEach((v) => v.pause()); if (overflow(to, flowKids(to)) > 0) fitSlide(to); } });   // as entradas podem ter mudado o conteúdo (gráficos): se passou da tela, reajusta
     if (from) {
       gsap.set(from, { zIndex: cardOut ? 2 : 1 });
       if (cardIn) tl.set(from, { autoAlpha: 0, zIndex: 0 }, 1.5 * d);
@@ -205,23 +258,31 @@
           .set(from, { autoAlpha: 0, zIndex: 0, clearProps: 'clipPath' });
       } else if (scatter) {
         const out = topMost(from, '[data-reveal], [data-split]');
-        const aim = out.map((el) => { const r = el.getBoundingClientRect(); return [Math.sign(r.left + r.width / 2 - innerWidth / 2) || -1, Math.sign(r.top + r.height / 2 - innerHeight / 2) || -1]; });
+        // cada item sai para o lado em que está; os que estão no meio da tela (no celular, quase todos: blocos de largura inteira)
+        // saem para lados sorteados, metade para cada lado, para não irem todos juntos na mesma direção
+        const far = (d, size) => (Math.abs(d) < size * 0.12 ? 0 : Math.sign(d));
+        const aim = out.map((el) => { const r = el.getBoundingClientRect(); return [far(r.left + r.width / 2 - innerWidth / 2, innerWidth), far(r.top + r.height / 2 - innerHeight / 2, innerHeight)]; });
+        const mid = aim.filter((a) => !a[0]), first = Math.random() < 0.5 ? -1 : 1;
+        mid.map((a, k) => [Math.random(), k % 2 ? first : -first]).sort((x, y) => x[0] - y[0]).forEach(([, side], k) => { mid[k][0] = side; });
+        aim.forEach((a) => { if (!a[1]) a[1] = Math.random() < 0.5 ? -1 : 1; });
         tl.to(out, { x: (k) => aim[k][0] * innerWidth * 0.7, y: (k) => aim[k][1] * innerHeight * 0.7, scale: 1.8, opacity: 0, filter: 'blur(28px)', duration: 1 * d, ease: 'power3.in', stagger: 0.05 * d }, 0)   // cresce e desfoca enquanto sai
           .set(from, { autoAlpha: 0, zIndex: 0 }, 1.4 * d)
           .set(out, { x: 0, y: 0, scale: 1, opacity: 1, clearProps: 'filter' });   // volta ao normal já escondida
       } else if (zoomOut) {
         const [z, k, dx, dy] = zoomAim(from);
-        tl.to(z, { scale: k, x: dx, y: dy, duration: 1.4 * d, ease: 'power4.in' }, 0)                     // devagar e depois de uma vez, para dentro da letra até a tinta cobrir a tela
-          .set(from, { autoAlpha: 0, zIndex: 0 }, 1.45 * d)
+        const zt = mobile ? 0.85 : 1.4;                                                                                // celular: mais rápido, com curva bezier
+        tl.to(z, { scale: k, x: dx, y: dy, force3D: false, duration: zt * d, ease: mobile ? bezier(0.7, 0, 0.84, 0) : 'power4.in' }, 0)   // devagar e depois de uma vez, para dentro da letra até a tinta cobrir a tela
+          .set(from, { autoAlpha: 0, zIndex: 0 }, (zt + 0.05) * d)
           .set(z, { scale: 1, x: 0, y: 0 });                                                          // volta ao normal já escondida
       } else {
         const out = topMost(from, '[data-reveal], [data-split]');
-        tl.to(out, { opacity: 0, y: -50 * dir, scale: 1 - 0.04 * dir, filter: 'blur(12px)', duration: 0.45 * d, ease: 'power1.in', stagger: 0.03 * d }, 0)
+        tl.to(out, { opacity: 0, y: -50 * dir, scale: 1 - 0.04 * dir, duration: 0.45 * d, ease: 'power1.in', delay: (i) => i * 0.03 * d }, 0)
+          .to(blurry(out), { filter: 'blur(12px)', duration: 0.45 * d, ease: 'power1.in', delay: (i, el) => out.indexOf(el) * 0.03 * d }, 0)
           .set(from, { autoAlpha: 0, zIndex: 0 }, Math.max(0.75, 0.45 + 0.03 * out.length) * d)
           .set(out, { opacity: 1, y: 0, scale: 1, clearProps: 'filter' });   // volta ao normal já escondida
       }
     }
-    const t0 = !from ? 0 : cardIn ? 0.35 * d : zoomOut ? 1.3 * d : scatter ? 0.75 * d : 0.2 * d;   // zoom: a capa entra quando a tela já é só tinta preta
+    const t0 = !from ? 0 : cardIn ? 0.35 * d : zoomOut ? (mobile ? 0.75 : 1.3) * d : scatter ? 0.75 * d : 0.2 * d;   // zoom: a capa entra quando a tela já é só tinta preta
     if (cardIn) {
       const p = paint(to);
       Object.assign(clip, { top: 100, side: 3, r: 44 }); p();           // já recortado antes de aparecer
@@ -234,12 +295,16 @@
     tl.call(() => { (hooks.get(to) || []).forEach((fn) => fn(dir)); countUp(to); }, null, t0 + 0.1 * d);
     if (zoomIn) {                                                       // voltando para a abertura: sai de dentro da letra
       const [z, k, dx, dy] = zoomAim(to);
-      tl.fromTo(z, { scale: k, x: dx, y: dy }, { scale: 1, x: 0, y: 0, duration: 1.4 * d, ease: 'power4.out' }, t0);
+      tl.fromTo(z, { scale: k, x: dx, y: dy }, { scale: 1, x: 0, y: 0, force3D: false, duration: 1.4 * d, ease: 'power4.out' }, t0);
       return;
     }
-    tl.to(blocks, { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)', duration: d, stagger: 0.07 * d, clearProps: 'filter' }, t0 + 0.15 * d)
+    tl.to(blocks, { opacity: 1, y: 0, scale: 1, duration: d, delay: (i) => i * 0.07 * d }, t0 + 0.15 * d)
+      .to(blurry(blocks), { filter: 'blur(0px)', duration: d, delay: (i, el) => blocks.indexOf(el) * 0.07 * d, clearProps: 'filter' }, t0 + 0.15 * d)
       .to(words, { opacity: 1, yPercent: 0, top: 0, filter: 'blur(0px)', duration: 1.05 * d, stagger: 0.045 * d, clearProps: 'filter' }, t0 + 0.2 * d);
-    if (seq.length) tl.to(seq, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.9 * d, ease: 'power2.out', stagger: 0.28 * d, clearProps: 'filter' }, t0 + 0.7 * d);
+    // carrossel do celular (Quem somos): só o primeiro cartão aparece na tela, então entram juntos e cedo, no ritmo do resto
+    const fast = mobile && seq[0]?.parentElement.matches('.pillars'), step = (fast ? 0.08 : 0.28) * d, at = (fast ? 0.25 : 0.7) * d;
+    if (seq.length) tl.to(seq, { opacity: 1, y: 0, duration: (fast ? 0.7 : 0.9) * d, ease: 'power2.out', delay: (i) => i * step }, t0 + at)
+      .to(blurry(seq), { filter: 'blur(0px)', duration: 0.9 * d, ease: 'power2.out', delay: (i, el) => seq.indexOf(el) * step, clearProps: 'filter' }, t0 + at);
   }
   const go = (i) => show(Math.max(0, Math.min(slides.length - 1, i)));
   // seta/rolagem/toque: uma seção com passos internos (App.steps) consome o avanço até acabar os passos
@@ -297,6 +362,12 @@
     touch = null;
   }, { passive: true });
 
+  // iPhone em modo de pouca energia só deixa o vídeo começar a partir de um toque: se a página foi recarregada já neste slide
+  // (sem toque nenhum), o fundo fica parado na capa; o primeiro toque em qualquer lugar da tela o inicia
+  const startBg = () => { if (!reduced && slides[cur]) $$('[data-bg-video] video.is-on', slides[cur]).forEach((v) => v.paused && v.play().catch(() => {})); };
+  addEventListener('touchend', startBg, { passive: true });
+  addEventListener('click', startBg);
+
   // pontos laterais e links internos (#sni, #filme…)
   dotButtons.forEach((b, i) => b.addEventListener('click', () => go(i)));
   document.addEventListener('click', (e) => {
@@ -326,7 +397,8 @@
   const rectOf = (el) => { const r = el.getBoundingClientRect(); return { left: r.left, top: r.top, width: r.width, height: r.height }; };
   const radiusOf = (el) => parseFloat(getComputedStyle(el).borderTopLeftRadius) || 28;
   const fit = (v) => {                                                  // maior tamanho que cabe, na proporção do vídeo
-    const ar = v.videoWidth / v.videoHeight || 16 / 9;
+    const b = open?.box.getBoundingClientRect();                         // sem os dados do vídeo ainda (iPhone): usa a proporção da caixa
+    const ar = v.videoWidth / v.videoHeight || (b ? b.width / b.height : 16 / 9);
     let w = innerWidth * 0.9, h = w / ar;
     if (h > innerHeight * 0.84) { h = innerHeight * 0.84; w = h * ar; }
     return { left: (innerWidth - w) / 2, top: (innerHeight - h) / 2, width: w, height: h };
@@ -338,6 +410,7 @@
     stage.prepend(v);
     gsap.to(shade, { autoAlpha: 1, duration: 0.6 * d, ease: 'power2.out' });
     gsap.to(stage, { ...fit(v), borderRadius: 22, duration: 0.8 * d, ease: 'power3.inOut', onComplete: () => { v.controls = true; v.play(); } });
+    if (!v.videoWidth) v.addEventListener('loadedmetadata', () => open?.v === v && gsap.to(stage, { ...fit(v), duration: 0.4 * d, ease: 'power2.out', overwrite: 'auto' }), { once: true });   // ajusta à proporção real quando ela chegar
     // foco no × só quando ele aparece (escondido não recebe foco)
     gsap.fromTo(closeBtn, { autoAlpha: 0, scale: 0.8 }, { autoAlpha: 1, scale: 1, duration: 0.4 * d, delay: 0.6 * d, ease: 'back.out(2)', onComplete: () => closeBtn.focus({ preventScroll: true }) });
   }
@@ -377,7 +450,7 @@
     v.preload = 'metadata'; v.playsInline = true; v.src = src;
     if (box.dataset.poster) v.poster = box.dataset.poster;
     v.setAttribute('aria-label', label);
-    v.addEventListener('loadedmetadata', () => {
+    const ready = () => {
       const btn = document.createElement('button');
       btn.className = 'video__play glass';
       btn.setAttribute('aria-label', `Reproduzir: ${label}`);
@@ -386,7 +459,10 @@
       box.classList.add('is-ready');
       box.addEventListener('click', (e) => { if (v.parentElement === box) openVideo(box, v, btn, e.detail > 0); });
       v.addEventListener('ended', closeVideo);
-    }, { once: true });
+    };
+    // com capa: pronto na hora (o iPhone não carrega nada do vídeo antes do toque, então não mostraria quadro nenhum)
+    if (box.dataset.poster) ready();
+    else v.addEventListener('loadedmetadata', ready, { once: true });
   }
   $$('[data-video]').forEach(initVideo);
 
@@ -398,5 +474,10 @@
       hooks.set(slide, [...(hooks.get(slide) || []), fn]);
     },
     steps: (slide, fn) => steppers.set(slide, fn),
+    prepare: (target, fn) => {
+      const slide = (typeof target === 'string' ? $(target) : target).closest('.slide');
+      preps.set(slide, [...(preps.get(slide) || []), fn]);
+    },
+    fit: (s) => { if (s.scrollHeight > s.clientHeight) fitSlide(s); },   // conteúdo mudou e passou da tela: reduz até caber
   };
 })();

@@ -1,7 +1,7 @@
 /* SNI Brasil · comportamento de cada slide (usa window.App de app.js)
    enter(seção, fn): roda toda vez que a seção entra na tela (fn recebe a direção: 1 avançando, -1 voltando) */
 (() => {
-  const { gsap, CONFIG, reduced, $, $$, money, number, segmented, enter, steps, onCurrency } = window.App;
+  const { gsap, CONFIG, reduced, $, $$, money, number, segmented, enter, steps, onCurrency, prepare, fit } = window.App;
 
   // ---------- Abertura: a frase entra (1 s, desfoque); cada "next" troca a palavra (investimentos → patrimônio →
   // moradia) e o seguinte mostra "Começar"; o próximo mergulha na capa (deck: data-exit="zoom"). "Voltar" desfaz um passo
@@ -35,7 +35,8 @@
     gsap.fromTo(openingLogo, { opacity: 0, y: 8, filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.8, ease: 'power1.out', overwrite: true, clearProps: 'filter' });
     // letra por letra: cada uma sai do desfoque em 0,5 s, uma logo depois da outra
     gsap.set(openingTitle, { opacity: 1, y: 0 });
-    gsap.fromTo($$('.ch', openingTitle), { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.5, ease: 'power1.out', stagger: 0.03, delay: 0.35, overwrite: true, clearProps: 'filter' });
+    gsap.fromTo($$('.ch', openingTitle), { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.5, ease: 'power1.out', stagger: 0.03, delay: 0.35, overwrite: true, clearProps: 'filter',
+        onComplete: () => { openingTitle.style.transform = 'translateZ(0)'; requestAnimationFrame(() => { openingTitle.style.transform = ''; }); } });   // Safari: força repintar e some o risco que ficava
   });
   steps(opening, (dir) => {
     const s = openingStep + dir;
@@ -96,9 +97,9 @@
     enter(section, (dir) => {
       if (dir > 0) track.scrollLeft = 0;
       if (reduced) return;
-      // um card por vez: 1,3 s cada, o próximo começa 0,25 s depois
-      gsap.fromTo([...track.children], { opacity: 0, x: 28 * dir, filter: 'blur(10px)' },
-        { opacity: 1, x: 0, filter: 'blur(0px)', duration: 1.3, ease: 'power2.out', stagger: 0.25, delay: 0.15, overwrite: true, clearProps: 'transform,filter' });
+      // um card por vez: 1,3 s cada, o próximo começa 0,25 s depois; sem deslocamento lateral (os cartões vizinhos se chocavam)
+      gsap.fromTo([...track.children], { opacity: 0, filter: 'blur(10px)' },
+        { opacity: 1, filter: 'blur(0px)', duration: 1.3, ease: 'power2.out', stagger: 0.25, delay: 0.15, overwrite: true, clearProps: 'opacity,filter' });
     });
   }
 
@@ -163,8 +164,9 @@
   const digits = (s) => +String(s).replace(/\D/g, '') || 0;
   const setFill = () => range.style.setProperty('--fill', `${((range.value - range.min) / (range.max - range.min)) * 100}%`);
   function render(src) {
-    if (src !== 'from') fromIn.value = number(amount);
-    if (src !== 'to') toIn.value = number(amount * RATE[cur.from] / RATE[cur.to]);
+    if (src !== 'none') gsap.killTweensOf(roll);                                          // digitou/arrastou: para a rolagem
+    if (src !== 'from' && src !== 'none') fromIn.value = number(amount);
+    if (src !== 'to' && src !== 'none') toIn.value = number(amount * RATE[cur.from] / RATE[cur.to]);
     if (src !== 'range') range.value = Math.min(range.max, Math.max(range.min, amount));
     setFill();
   }
@@ -174,10 +176,21 @@
     [range.min, range.max, range.step] = RANGE[cur.from];
     segs.from.set(cur.from); segs.to.set(cur.to);
   }
+  // troca de moeda: os números rolam do valor antigo ao novo, com a mesma curva da contagem de entrada do slide
+  const roll = { k: 0 };
+  function rollTo() {
+    const prev = [digits(fromIn.value), digits(toIn.value)];
+    render('none');                                                                       // slider já vai para o lugar
+    const next = [amount, amount * RATE[cur.from] / RATE[cur.to]];
+    if (reduced) return render();
+    gsap.fromTo(roll, { k: 0 }, { k: 1, duration: 0.9, ease: 'expo.out', overwrite: true,
+      onUpdate: () => { fromIn.value = number(Math.round(prev[0] + (next[0] - prev[0]) * roll.k)); toIn.value = number(Math.round(prev[1] + (next[1] - prev[1]) * roll.k)); },
+      onComplete: () => render() });
+  }
   function swap() {
     amount = Math.round(amount * RATE[cur.from] / RATE[cur.to]);
     [cur.from, cur.to] = [cur.to, cur.from];
-    setCurrencies(); render();
+    setCurrencies(); rollTo();
     if (!reduced) gsap.fromTo(swapBtn, { rotate: 0 }, { rotate: 180, duration: 0.5, ease: 'back.out(1.6)', overwrite: true });
   }
   const segs = {};
@@ -186,7 +199,7 @@
     segs[side] = segmented($(`[data-conv-cur="${side}"]`), (btn) => {
       const c = btn.dataset.cur;
       if (c === cur[other]) return swap();                                                // escolheu a moeda do outro lado: inverte
-      cur[side] = c; setCurrencies(); render();
+      cur[side] = c; setCurrencies(); rollTo();
     });
   });
   fromIn.addEventListener('input', () => { amount = digits(fromIn.value); render('from'); });
@@ -312,6 +325,7 @@
   }
 
   function goStep(i, dir = Math.sign(i - step) || 1) {
+    endScrub();
     const p = list[i], d = reduced ? 0 : 1;
     step = i;
     mark(i);
@@ -320,6 +334,7 @@
       opacity: 0, y: -8 * dir, filter: 'blur(6px)', duration: 0.28 * d, ease: 'power1.in', overwrite: true,
       onComplete: () => {
         fill(p);
+        fit(valor);                                                                         // textos novos podem ser mais longos: se passar da tela, reduz
         gsap.fromTo(swap, { opacity: 0, y: 8 * dir, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.5 * d, ease: 'power2.out', stagger: 0.03 * d, overwrite: true, clearProps: 'filter' });
       },
     });
@@ -341,8 +356,9 @@
     return true;
   });
 
-  // entrando: avançando começa no primeiro, voltando começa no último; a linha se desenha e o valor conta
-  enter(valor, (dir) => {
+  // antes de entrar (e de o slide ser medido para caber na tela): avançando começa no primeiro, voltando no último
+  prepare(valor, (dir) => {
+    endScrub();
     step = dir > 0 ? 0 : list.length - 1;
     const p = list[step];
     mark(step, true);
@@ -352,6 +368,10 @@
     size();
     Object.assign(val, { price: p.values[p.last], first: p.values[0] });
     renderValues();
+  });
+  // entrando: a linha se desenha e o valor conta
+  enter(valor, () => {
+    const p = list[step];
     showHint();
     if (reduced) return;
     const len = line.getTotalLength();
@@ -384,12 +404,20 @@
     Object.assign(dot.style, { left: `${(x / W) * 100}%`, top: `${(y / H) * 100}%` });
     text('[data-valor-label]', `${p.name} · ${p.years[i]}${i > p.last ? ' · projeção' : ''}`);
     renderValues(p.values[i], p.values[0]);
+    $$('.chart__years span', valor).forEach((s, k) => s.classList.toggle('is-on', k === i));   // ano escolhido destacado embaixo
   }
-  svg.addEventListener('pointerleave', () => { scrubbing = false; box.classList.remove('is-scrubbing'); text('[data-valor-label]', list[step].name); renderValues(); });
+  function endScrub() {
+    if (!scrubbing) return;
+    scrubbing = false; box.classList.remove('is-scrubbing');
+    $$('.chart__years .is-on', valor).forEach((s) => s.classList.remove('is-on'));
+    text('[data-valor-label]', list[step].name); renderValues();
+  }
+  // mouse: some ao sair do gráfico; toque: o ano escolhido fica marcado até trocar de empreendimento ou de slide
+  svg.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') endScrub(); });
   onCurrency(() => { if (!scrubbing) renderValues(); });
   fill(list[0]); mark(0, true); size();
-  let resizeTimer;
-  addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(size, 150); });
+  // redesenha sempre que o gráfico muda de tamanho (janela, ou o ajuste do slide no celular): senão linha, curva e bolinha desalinham
+  new ResizeObserver(() => size()).observe(svg);
 
   // ---------- Destaque (Mares de Itapema): barras reais + projeção ----------
   const F = CONFIG.featured;
@@ -402,7 +430,8 @@
     <span class="proj-chart__year">${y}</span></li>`).join('');
   fBars.parentElement.style.setProperty('--np', nProj);
   fBars.parentElement.style.setProperty('--nt', F.years.length);
-  const renderVals = () => $$('.proj-chart__val', fBars).forEach((el) => { el.textContent = money(+el.dataset.v, true); });
+  // símbolo da moeda em <i>: no celular ele vai para a linha de cima, para os valores vizinhos não se encostarem
+  const renderVals = () => $$('.proj-chart__val', fBars).forEach((el) => { const [sym, ...rest] = money(+el.dataset.v, true).split(/\s/); el.innerHTML = `<i>${sym}</i> ${rest.join(' ')}`; });
   renderVals();
   onCurrency(renderVals);
   const growth = (i) => Math.round((F.values[i] / F.values[0] - 1) * 100);
@@ -588,4 +617,34 @@
     const url = CONFIG.contacts[a.dataset.contact];
     if (url) a.href = url; else a.hidden = true;
   });
+  // ---------- Créditos: "Sites e aplicativos" digitado letra por letra a cada entrada ----------
+  const typed = $('#creditos [data-type]');
+  if (typed) {
+    const full = typed.dataset.type, pen = { n: 0 };
+    const write = () => { typed.textContent = full.slice(0, Math.round(pen.n)); };
+    pen.n = full.length; write();
+    const line = typed.parentElement;
+    line.classList.add('is-done');                                                        // sem digitação (movimento reduzido): sem cursor
+    prepare('#creditos', () => { if (!reduced) { gsap.killTweensOf(pen); pen.n = 0; write(); line.classList.remove('is-done'); } });   // já entra vazio, com o cursor
+    enter('#creditos', () => {
+      if (!reduced) gsap.fromTo(pen, { n: 0 }, { n: full.length, duration: full.length * 0.075, ease: 'none', delay: 0.9, overwrite: true, onUpdate: write,
+        onComplete: () => gsap.delayedCall(0.5, () => line.classList.add('is-done')) });   // meio segundo depois da última letra, o cursor some
+    });
+  }
+})();
+
+
+// Quem somos (celular): botões e pontinhos do carrossel de cards
+(() => {
+  const nav = document.querySelector('[data-pillars-nav]'), track = document.querySelector('#sni .pillars');
+  if (!nav || !track) return;
+  const cards = [...track.children], dots = nav.querySelector('.pillars-nav__dots'), prev = nav.querySelector('[data-pillars-prev]'), next = nav.querySelector('[data-pillars-next]');
+  cards.forEach(() => dots.append(document.createElement('i')));
+  const cur = () => Math.min(cards.length - 1, Math.round(track.scrollLeft / (cards[1].offsetLeft - cards[0].offsetLeft)));
+  const sync = () => { const i = cur(); [...dots.children].forEach((d, k) => d.classList.toggle('is-on', k === i)); prev.disabled = i === 0; next.disabled = i === cards.length - 1; };
+  const to = (i) => track.scrollTo({ left: cards[i].offsetLeft - cards[0].offsetLeft, behavior: 'smooth' });
+  prev.addEventListener('click', () => to(Math.max(0, cur() - 1)));
+  next.addEventListener('click', () => to(Math.min(cards.length - 1, cur() + 1)));
+  track.addEventListener('scroll', sync, { passive: true });
+  sync();
 })();
