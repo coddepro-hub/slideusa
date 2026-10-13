@@ -125,6 +125,23 @@
     gsap.fromTo('.film .video', { scale: 0.86, borderRadius: 44 }, { scale: 1, borderRadius: 28, duration: 1.4, ease: 'power3.out', overwrite: true });
   });
 
+  // ---------- Números: mapa-múndi; os países acendem um por um, devagar (pontos + pino → linha → bandeira) ----------
+  const world = $('[data-world]');
+  const worldCodes = [...new Set($$('[data-c]', world).map((el) => el.dataset.c))];   // na ordem do HTML
+  let worldTimer;
+  const worldOn = (c) => $$(`[data-c="${c}"]`, world).forEach((el) => el.classList.add('is-on'));
+  enter('#numeros', () => {
+    clearTimeout(worldTimer);
+    world.classList.add('is-reset');                       // apaga tudo na hora
+    $$('.is-on', world).forEach((el) => el.classList.remove('is-on'));
+    void world.offsetWidth;
+    world.classList.remove('is-reset');
+    if (reduced) { worldCodes.forEach(worldOn); return; }
+    let i = 0;
+    const next = () => { worldOn(worldCodes[i++]); if (i < worldCodes.length) worldTimer = setTimeout(next, 550); };
+    worldTimer = setTimeout(next, 900);                    // espera os cartões entrarem
+  });
+
   // ---------- Trajetória: linha que se desenha + ano de fundo contando ----------
   const tlEl = $('[data-timeline]');
   const yearEl = $('[data-year]');

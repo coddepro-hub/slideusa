@@ -302,27 +302,55 @@ kbd { font-family: inherit; padding: 1px 6px; border: 1px solid rgba(255, 255, 2
 .card__ph { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; color: var(--gray-1); font-size: 14px; border: 1.5px dashed rgba(255, 255, 255, .2); border-radius: inherit; }
 
 /* ============ 06 · Números (bento) ============ */
-.bento { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: minmax(clamp(150px, 22svh, 230px), auto); gap: 18px; }
+/* 4 blocos em 2×2 à esquerda; o mapa-múndi (destaque) ocupa a coluna da direita nas duas linhas */
+#numeros { --wrap: 1360px; }
+.bento { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2.9fr); grid-auto-rows: minmax(clamp(160px, 26svh, 280px), auto); gap: 18px; }
 #numeros .headline { max-width: 26ch; }
-.tile { background: var(--white); border-radius: var(--radius-lg); padding: clamp(22px, 2.4vw, 32px); display: flex; flex-direction: column; }
-.tile--hero { grid-column: span 2; grid-row: span 2; justify-content: space-between; }
-.tile--dark { background: var(--black); color: var(--paper); }
+/* o número acompanha a largura do cartão (cqi): os 4 cartões têm a mesma largura e nenhum valor estoura */
+.tile { background: var(--white); border-radius: var(--radius-lg); padding: clamp(22px, 2.4vw, 32px); display: flex; flex-direction: column; container-type: inline-size; }
+.tile--hero { justify-content: space-between; }
 .tile__label { margin: 0; font-size: 17px; font-weight: 600; color: var(--gray-2); }
-.tile--dark .tile__label { color: var(--gray-1); }
-.tile__value { margin: auto 0 0; white-space: nowrap; font-size: clamp(40px, min(4.6vw, 7.4svh), 68px); line-height: 1; font-weight: 700; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
-.tile--hero { container-type: inline-size; }
-.tile--hero .tile__value { font-size: min(26cqi, 17svh); }
-.tile--hero .tile__value.is-long { font-size: min(16cqi, 12svh); }
+.tile__value { margin: auto 0 0; white-space: nowrap; font-size: min(23cqi, 7.4svh, 68px); line-height: 1; font-weight: 700; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+.tile--hero .tile__value.is-long { font-size: min(13cqi, 6svh); }
 .tile__value sup { font-size: .5em; vertical-align: top; position: relative; top: .1em; }
 .tile__value small { font-size: .4em; letter-spacing: -.02em; }
 .tile__foot { margin: 10px 0 0; font-size: 15px; line-height: 1.4; color: var(--gray-2); }
-.tile--dark .tile__foot { color: var(--gray-1); }
+
+/* mapa-múndi pontilhado, solto no slide (sem cartão): ocupa a coluna da direita e vai até a borda da tela.
+   cada país acende (pontos azuis + pino), a linha sai do pino e a bandeira aparece; sections.js liga .is-on país
+   por país e os atrasos abaixo fazem pino → linha → bandeira em cascata */
+.world-cell { grid-column: 3; grid-row: 1 / span 2; position: relative; container-type: size; }
+.world-cell { will-change: transform; }   /* camada própria: na entrada/saída o bloco se move e, sem ela, os ~2.400 pontos do mapa eram redesenhados a cada quadro (travava a transição) */
+/* largura: a coluna + a margem até a borda direita da tela; no máximo 2,4× a altura da coluna (proporção 2:1,
+   pode passar 10% para cima e para baixo) */
+.world-cell .world { position: absolute; left: 0; top: 50%; translate: 0 -50%; width: min(100% + max(var(--gutter), (100vw - var(--wrap)) / 2) - 56px, 240cqh); }   /* 56px: livra os pontinhos da navegação */
+.world__map { display: block; width: 100%; height: auto; overflow: visible; }
+.world__land, .world__hi { fill: none; stroke: rgba(29, 29, 31, .42); stroke-width: 3.8; stroke-linecap: round; }
+.world__hi { transition: stroke .9s var(--ease); }
+.world__hi.is-on { stroke: var(--blue); }
+.world__line { fill: none; stroke: rgba(29, 29, 31, .45); stroke-width: 1.3; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .6s var(--ease) .15s; }
+.world__line.is-on { stroke-dashoffset: 0; }
+.world__pin { fill: var(--blue); transform-box: fill-box; transform-origin: center; opacity: 0; scale: 0; transition: opacity .4s, scale .5s cubic-bezier(.34, 1.56, .64, 1); }
+.world__pin.is-on { opacity: 1; scale: 1; }
+/* bandeira: entra com scale (com atraso, depois da linha); o hover usa transform, que soma ao scale e responde na hora */
+.world__flag { position: absolute; left: var(--x); top: var(--y); width: 3.8%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; object-fit: cover;
+  box-shadow: 0 0 0 2px #fff, 0 6px 16px rgba(0, 0, 0, .22); opacity: 0; scale: .4;
+  transition: opacity .6s var(--ease) .45s, scale .8s cubic-bezier(.34, 1.56, .64, 1) .45s, transform .3s cubic-bezier(.34, 1.56, .64, 1), box-shadow .3s; }
+.world__flag.is-on { opacity: 1; scale: 1; }
+.world__flag.is-on:hover { transform: scale(1.3); z-index: 1; box-shadow: 0 0 0 2px #fff, 0 10px 24px rgba(0, 0, 0, .28); }
+.world.is-reset * { transition: none !important; }   /* ao reentrar no slide: apaga tudo na hora, sem animar a volta */
+/* "Investidores em 12 países": no Pacífico, canto de baixo à esquerda do mapa (mar aberto) */
+.world__caption { position: absolute; left: 2%; bottom: 8%; }
+.world__caption .tile__value { margin-top: 6px; font-size: min(64px, 6.4svh); }
+
 @media (max-width: 860px) {
-  .bento { grid-template-columns: 1fr 1fr; gap: 14px; grid-auto-rows: minmax(170px, auto); }
-  .tile--hero { grid-column: span 2; grid-row: auto; min-height: 260px; }
+  .bento { grid-template-columns: 1fr 1fr; gap: 14px; grid-auto-rows: minmax(150px, auto); }
+  /* celular/tablet: o mapa vai para baixo dos 4 cartões, na largura toda (a legenda continua no Pacífico) */
+  .world-cell { grid-column: span 2; grid-row: auto; container-type: normal; }
+  .world-cell .world { position: relative; top: auto; translate: none; width: 100%; }
+  .world__caption { left: 0; bottom: 4%; }
   .tile { border-radius: 26px; }
 }
-@media (max-width: 480px) { .bento { grid-template-columns: 1fr; } .tile--hero { grid-column: auto; } }
 
 /* ============ iPhone (mockup) ============ */
 .iphone {
@@ -856,6 +884,7 @@ kbd { font-family: inherit; padding: 1px 6px; border: 1px solid rgba(255, 255, 2
   .slide { padding: 76px 0 32px; }
   .eyebrow { margin-bottom: 6px; }
   .headline { margin-bottom: 18px; font-size: clamp(30px, min(4.6vw, 7.6svh), 60px); }
+  #numeros .headline { font-size: clamp(28px, min(3.4vw, 5.6svh), 46px); }   /* Números: título menor (headline--sm), o mapa é o destaque */
   .card { max-height: 46svh; }
   .bento { grid-auto-rows: minmax(120px, auto); }
   .chart { height: 26svh; }
@@ -979,10 +1008,13 @@ kbd { font-family: inherit; padding: 1px 6px; border: 1px solid rgba(255, 255, 2
 
 /* Celular: nenhum slide rola. Layouts compactos para os slides mais altos (o que ainda sobrar, app.js reduz com zoom) */
 @media (max-width: 700px) {
-  /* Números: 4 métricas em 2×2 sob o cartão grande */
+  /* Números: 4 métricas em 2×2 e o mapa-múndi embaixo, na largura toda */
   #numeros .bento { grid-template-columns: 1fr 1fr; grid-auto-rows: auto; gap: 10px; }
-  #numeros .tile--hero { grid-column: span 2; min-height: 0; padding: 16px; }
-  #numeros .tile--hero .tile__value { font-size: min(22cqi, 11svh); }
+  #numeros .tile--hero { min-height: 0; }
+  #numeros .tile--hero .tile__value { font-size: min(22cqi, 4.4svh); margin-top: 10px; }
+  .world__caption .tile__label { font-size: 12px; }
+  .world__caption .tile__value { margin-top: 2px; font-size: 26px; }
+  .world__flag { box-shadow: 0 0 0 1.5px #fff, 0 3px 8px rgba(0, 0, 0, .22); }
   #numeros .tile { padding: 14px; border-radius: 20px; }
   #numeros .tile:not(.tile--hero) .tile__value { font-size: clamp(26px, 4.4svh, 34px); margin-top: 10px; }
   /* título em 2 linhas fixas e menor: sobra altura para os cartões respirarem */
@@ -990,7 +1022,6 @@ kbd { font-family: inherit; padding: 1px 6px; border: 1px solid rgba(255, 255, 2
   #numeros .headline .muted { display: block; }
   #numeros .tile { padding: 16px; }
   #numeros .tile__foot { margin-top: 8px; line-height: 1.5; }
-  #numeros .tile--dark .tile__foot { line-height: 1.6; }
   /* Padrão: 4 cartões em 2×2 */
   #padrao .features { grid-template-columns: 1fr 1fr; gap: 10px; }
   #padrao .feature { padding: 14px; border-radius: 20px; gap: 6px; }
